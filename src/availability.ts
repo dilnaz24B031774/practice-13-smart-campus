@@ -76,7 +76,7 @@ export function checkAvailability(
   if (end - start > MAX_DURATION) {
     return {
       available: false,
-      reason: `Too long — the booking is ${end - start} min, which exceeds the 120-minute maximum.`,
+      reason: `Duration must be between 1 and 120 minutes. Requested: ${end - start} minutes.`,
     };
   }
 
