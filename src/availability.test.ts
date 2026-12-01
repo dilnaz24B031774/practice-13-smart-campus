@@ -75,4 +75,29 @@ describe('checkAvailability — AC1–AC6 regression', () => {
     expect(checkAvailability(room, freshBookings(), Infinity, 800, 540).available).toBe(false);
     expect(checkAvailability(room, freshBookings(), 700, Infinity, 540).available).toBe(false);
   });
+
+  it('rejects duration of 121 minutes with clear message', () => {
+    const room = ROOMS.find(r => r.id === 'A101')!;
+    const start = 700;
+    const end = 821; // 700 + 121
+    const currentTime = 540;
+
+    const result = checkAvailability(room, BOOKINGS, start, end, currentTime);
+
+    expect(result.available).toBe(false);
+    expect(result.reason).toMatch(/1 and 120 minutes/i);
+    expect(result.reason).toMatch(/121/);
+  });
+
+  it('allows duration of exactly 120 minutes', () => {
+    const room = ROOMS.find(r => r.id === 'A101')!;
+    const result = checkAvailability(room, BOOKINGS, 700, 820, 540); // 120 min
+    expect(result.available).toBe(true);
+  });
+
+  it('rejects duration of 0 minutes', () => {
+    const room = ROOMS.find(r => r.id === 'A101')!;
+    const result = checkAvailability(room, BOOKINGS, 700, 700, 540);
+    expect(result.available).toBe(false);
+  });
 });
